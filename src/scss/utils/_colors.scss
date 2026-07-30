@@ -1,0 +1,29 @@
+:root {
+  --assimilacao-c-dark: #191813;
+  --assimilacao-c-faint: #c9c7b8;
+  --assimilacao-c-beige: #b5b3a4;
+  --assimilacao-c-tan: #444444;
+  --assimilacao-c-white: #ffffff;
+  --assimilacao-c-black: #000000;
+  --assimilacao-c-groove: #eeede0;
+}
+
+.theme-dark {
+  --assimilacao-c-dark: #c9c7b8;
+  --assimilacao-c-faint: #191813;
+  --assimilacao-c-beige: #444444;
+  --assimilacao-c-tan: #b5b3a4;
+  --assimilacao-c-white: #000000;
+  --assimilacao-c-black: #ffffff;
+  --assimilacao-c-groove: #11121f;
+}
+
+$c-white: var(--assimilacao-c-white);
+$c-black: var(--assimilacao-c-black);
+
+$c-dark: var(--assimilacao-c-dark);
+$c-faint: var(--assimilacao-c-faint);
+$c-beige: var(--assimilacao-c-beige);
+$c-tan: var(--assimilacao-c-tan);
+
+$c-groove: var(--assimilacao-c-groove);
