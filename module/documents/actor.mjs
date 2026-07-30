@@ -14,6 +14,7 @@ export class AssimilacaoActor extends Actor {
 
   /** @override */
   prepareBaseData() {
+		super.prepareBaseData();
     // Data modifications in this step occur before processing embedded
     // documents or derived data.
   }
@@ -26,9 +27,42 @@ export class AssimilacaoActor extends Actor {
    * is queried and has a roll executed directly from it).
    */
   prepareDerivedData() {
+		super.prepareDerivedData();
     const actorData = this;
     const flags = actorData.flags.assimilacao || {};
   }
+
+	/** @inheritDoc */
+	applyActiveEffects(phase) {
+		// Prepara dados para rolagem (para resolver variáveis como @NEX.value)
+		const rollData = this.getRollData();
+
+		for (const effect of this.allApplicableEffects()) {
+			if (effect.disabled) continue;
+			effect.determineSuppression(phase);
+
+			// Iterar sobre as mudanças (changes) de cada efeito
+			for (const change of effect.changes) {
+				// Verifica se o valor é uma string e contém "@" indicando uma variável
+				if (typeof change.value === "string" && change.value.includes("@")) {
+					try {
+						const formula = Roll.replaceFormulaData(change.value, rollData);
+						const result = Roll.safeEval(formula);
+						change.value = result.toString();
+					} catch (e) {
+						console.error(`Assimilação | Erro ao calcular fórmula no efeito "${effect.name}":`, e);
+					}
+				}
+			}
+		}
+
+		if (this.system?.prepareEmbeddedData instanceof Function && phase === "initial") {
+			this.system.prepareEmbeddedData();
+		}
+
+		// Chama o método original para aplicar os valores já calculados
+		return super.applyActiveEffects(phase);
+	}
 
   /**
    *
